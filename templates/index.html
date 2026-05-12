@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Lidl - Unimarc</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <h2>Lidl · Unimarc</h2>
+                <p>Arquitectura Multicloud</p>
+            </div>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">APIs</a>
+                <a href="#">Stock</a>
+                <a href="#">Ventas</a>
+                <a href="#">Respaldo</a>
+            </nav>
+        </div>
+
+        <div class="cloud-box">
+            <p>BD Principal</p>
+            <strong>registros.db</strong>
+
+            <p>BD Respaldo</p>
+            <strong>respaldo.db</strong>
+
+            <p>Modo</p>
+            <strong>Warm Backup</strong>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard de Abastecimiento</h1>
+                <p>Consumo de APIs REST + respaldo de datos + métricas de continuidad operacional</p>
+            </div>
+
+            <button onclick="sincronizarDatos()">Sincronizar APIs</button>
+        </header>
+
+        <section class="status-grid">
+            <div class="card status">
+                <span class="dot green"></span>
+                <h3>API Proveedores</h3>
+                <p id="apiProveedores">Validando...</p>
+            </div>
+
+            <div class="card status">
+                <span class="dot green"></span>
+                <h3>API Ventas</h3>
+                <p id="apiVentas">Validando...</p>
+            </div>
+
+            <div class="card status">
+                <span class="dot green"></span>
+                <h3>API Stock</h3>
+                <p id="apiStock">Validando...</p>
+            </div>
+
+            <div class="card status">
+                <span class="dot blue"></span>
+                <h3>Respaldo</h3>
+                <p id="estadoRespaldo">Validando...</p>
+            </div>
+        </section>
+
+        <section class="metrics-grid">
+            <div class="metric-card" id="metricaCobertura">
+                <h3>Cobertura de Stock</h3>
+                <strong>Cargando...</strong>
+                <p>Calculando cobertura real desde las APIs.</p>
+            </div>
+
+            <div class="metric-card" id="metricaConsumo">
+                <h3>Ratio Consumo Diario</h3>
+                <strong>Cargando...</strong>
+                <p>Calculando consumo diario.</p>
+            </div>
+
+            <div class="metric-card" id="metricaTicket">
+                <h3>Ticket Promedio</h3>
+                <strong>Cargando...</strong>
+                <p>Calculando ticket promedio por sucursal.</p>
+            </div>
+
+            <div class="metric-card" id="metricaVentaHora">
+                <h3>Venta por Hora</h3>
+                <strong>Cargando...</strong>
+                <p>Calculando venta promedio por hora.</p>
+            </div>
+
+            <div class="metric-card" id="metricaRotacion">
+                <h3>Rotación por Producto</h3>
+                <strong>Cargando...</strong>
+                <p>Calculando tasa de rotación.</p>
+            </div>
+
+            <div class="metric-card alert" id="metricaDesabasto">
+                <h3>Alerta de Desabasto</h3>
+                <strong>Cargando...</strong>
+                <p>Revisando stock bajo, crítico o agotado.</p>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="card large">
+                <h2>Resumen de Base de Datos</h2>
+
+                <div class="summary">
+                    <div>
+                        <span id="totalRegistros">0</span>
+                        <p>Registros API</p>
+                    </div>
+
+                    <div>
+                        <span id="totalAlertas">0</span>
+                        <p>Alertas</p>
+                    </div>
+
+                    <div>
+                        <span id="totalMetricas">0</span>
+                        <p>Métricas</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card large">
+                <h2>Alertas Detectadas</h2>
+
+                <div id="listaAlertas" class="list">
+                    <p>No hay alertas cargadas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card table-card">
+            <h2>Estado Multicloud y Continuidad Operacional</h2>
+
+            <div id="estadoMulticloud" class="cloud-status-grid">
+                <p>Cargando estado multicloud...</p>
+            </div>
+        </section>
+
+        <section class="card table-card">
+            <h2>Últimos Registros Sincronizados</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo API</th>
+                        <th>Endpoint</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaRegistros">
+                    <tr>
+                        <td colspan="3">Cargando registros...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
